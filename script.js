@@ -156,7 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ══════════════════════════════════════════
        6.5. Quiz and Calculator Leads → WhatsApp
        ══════════════════════════════════════════ */
-    const whatsappLeadUrl = 'https://wa.me/19292592538';
+    const whatsappLeadUrl = 'https://wa.me/14849296690';
     const getLeadLanguage = () => document.documentElement.lang.toLowerCase().startsWith('es') ? 'es' : 'en';
 
     function openLeadWhatsApp(source, message) {
