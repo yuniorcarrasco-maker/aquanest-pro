@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipos Renew Water | AquaNest Pro</title>
+<meta name="description" content="Instalamos equipos Renew Water para toda la casa en el Lehigh Valley, PA. Análisis de agua gratis y sin compromiso. AquaNest Pro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#062748;
+    --navy-deep:#041E3C;
+    --navy-ink:#02122B;
+    --gold:#C9A227;
+    --gold-bright:#D4AF37;
+    --gold-soft:#E7CF8B;
+    --cream:#FAF7F0;
+    --cream-dark:#F1E9DB;
+    --white:#FFFFFF;
+    --ink:#1E2A38;
+    --muted:#5C6B7A;
+    --wa:#25D366;
+    --wa-dark:#1DA851;
+    --radius:20px;
+    --shadow-sm:0 4px 18px rgba(4,30,60,.08);
+    --shadow-md:0 14px 40px rgba(4,30,60,.13);
+    --shadow-lg:0 28px 60px rgba(4,30,60,.20);
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  ::selection{background:var(--gold);color:var(--navy-deep)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    padding:16px 0;
+    transition:background .45s var(--ease),box-shadow .45s var(--ease),padding .45s var(--ease);
+  }
+  header.scrolled{
+    background:rgba(4,30,60,.88);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px rgba(2,18,43,.35);
+    padding:10px 0;
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{
+    font-family:'Playfair Display',serif;font-weight:700;
+    font-size:clamp(1.25rem,4vw,1.5rem);letter-spacing:.4px;
+    color:#fff;text-decoration:none;white-space:nowrap;
+  }
+  .brand span{color:var(--gold-soft)}
+  .back{
+    color:#fff;text-decoration:none;font-size:.86rem;font-weight:500;letter-spacing:.4px;
+    border:1px solid rgba(255,255,255,.45);padding:8px 15px;border-radius:999px;
+    transition:.25s var(--ease);white-space:nowrap;
+  }
+  .back:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;align-items:flex-end;
+    color:#fff;overflow:hidden;background:var(--navy-ink);
+  }
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{
+    width:100%;height:100%;object-fit:cover;object-position:center 38%;
+    animation:kenburns 26s var(--ease) infinite alternate;
+  }
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+  .hero-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(2,18,43,.52) 0%,rgba(2,18,43,.18) 34%,rgba(4,30,60,.66) 68%,rgba(2,18,43,.94) 100%);
+  }
+  .hero-in{position:relative;z-index:2;width:100%;padding:130px 0 64px}
+  .kicker{
+    display:flex;align-items:center;gap:14px;
+    font-size:.74rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold-soft);margin-bottom:22px;
+  }
+  .kicker::before{content:"";width:44px;height:1px;background:var(--gold)}
+  .hero h1{
+    font-family:'Playfair Display',serif;font-weight:600;
+    font-size:clamp(2.5rem,8.2vw,4.4rem);line-height:1.06;letter-spacing:.2px;
+    max-width:13ch;margin-bottom:24px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-soft)}
+  .hero p{
+    max-width:600px;font-size:clamp(1rem,2.6vw,1.13rem);line-height:1.7;
+    color:rgba(255,255,255,.88);margin-bottom:32px;
+  }
+  .hero p strong{color:#fff}
+  .gold-rule{width:72px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));margin-bottom:32px}
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--wa);color:#fff;text-decoration:none;
+    font-weight:700;font-size:clamp(1rem,3vw,1.12rem);letter-spacing:.2px;
+    padding:17px 32px;border-radius:999px;
+    box-shadow:0 16px 34px rgba(37,211,102,.38);
+    transition:transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .btn-wa:hover{background:var(--wa-dark);transform:translateY(-3px);box-shadow:0 22px 40px rgba(37,211,102,.42)}
+  .hero .phone-note{margin-top:16px;font-size:.95rem;color:rgba(255,255,255,.75)}
+  .hero .phone-note strong{color:#fff;letter-spacing:.4px}
+  .scroll-hint{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;
+    width:24px;height:38px;border:1.5px solid rgba(255,255,255,.45);border-radius:14px;
+    display:none;
+  }
+  .scroll-hint::after{
+    content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;
+    border-radius:4px;background:var(--gold-soft);animation:hint 2.2s ease-in-out infinite;
+  }
+  @keyframes hint{0%,100%{transform:translateY(0);opacity:1}55%{transform:translateY(10px);opacity:.25}}
+  @media(min-height:560px){.scroll-hint{display:block}}
+
+  /* ---------- Reveal on scroll ---------- */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+  .rv-d1{transition-delay:.10s}.rv-d2{transition-delay:.20s}.rv-d3{transition-delay:.30s}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:clamp(64px,11vw,110px) 0 0}
+  .sec-head{margin-bottom:clamp(34px,6vw,54px)}
+  .sec-top{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+  .sec-num{
+    font-family:'Playfair Display',serif;font-style:italic;font-weight:500;
+    font-size:clamp(1.5rem,4vw,2rem);color:var(--gold);line-height:1;
+  }
+  .sec-kicker{
+    font-size:.72rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);
+  }
+  .sec-head h2{
+    font-family:'Playfair Display',serif;font-weight:600;color:var(--navy-deep);
+    font-size:clamp(1.9rem,5.4vw,2.9rem);line-height:1.14;max-width:20ch;
+  }
+  .sec-head .rule{width:100%;height:1px;background:linear-gradient(90deg,var(--gold) 0 72px,rgba(201,162,39,.22) 72px 100%);margin-top:26px}
+
+  /* ---------- Featured ---------- */
+  .featured{
+    display:grid;grid-template-columns:1fr;gap:0;
+    background:var(--white);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-md);
+  }
+  .featured .photo{overflow:hidden;max-height:440px}
+  .featured .photo img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform 1.2s var(--ease)}
+  .featured:hover .photo img{transform:scale(1.045)}
+  .featured .body{padding:clamp(28px,5vw,52px)}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--gold),var(--gold-bright));color:var(--navy-deep);
+    font-weight:700;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    padding:8px 15px;border-radius:999px;margin-bottom:20px;
+    box-shadow:0 8px 20px rgba(201,162,39,.35);
+  }
+  .featured h3,.card h3{
+    font-family:'Playfair Display',serif;font-weight:600;color:var(--navy-deep);line-height:1.2;
+  }
+  .featured h3{font-size:clamp(1.7rem,4.6vw,2.3rem);margin-bottom:16px}
+  .featured .body>p{color:var(--muted);font-size:1.02rem;margin-bottom:26px}
+  .stages{list-style:none;border-top:1px solid rgba(6,39,72,.10)}
+  .stages li{
+    display:flex;align-items:baseline;gap:16px;
+    padding:11px 2px;border-bottom:1px solid rgba(6,39,72,.10);
+    font-size:.98rem;color:var(--ink);
+  }
+  .stages .n{
+    font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);
+    font-size:1.02rem;min-width:26px;
+  }
+  .stages-cap{
+    font-size:.7rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:6px;
+  }
+  @media(min-width:880px){
+    .featured{grid-template-columns:1fr 1.05fr}
+    .featured .photo{max-height:none}
+  }
+
+  /* ---------- Cards ---------- */
+  .grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:26px}
+  @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--white);border-radius:var(--radius);overflow:hidden;
+    box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+  .card .photo{overflow:hidden}
+  .card .photo img{
+    width:100%;height:290px;object-fit:cover;object-position:center 28%;
+    transition:transform 1.1s var(--ease);
+  }
+  .card:hover .photo img{transform:scale(1.06)}
+  .card .body{padding:28px 26px 30px;display:flex;flex-direction:column;gap:10px}
+  .card .tag{
+    font-size:.68rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+  }
+  .card h3{font-size:1.38rem}
+  .card p{color:var(--muted);font-size:.99rem}
+  .card.no-photo .body{padding-top:32px}
+  .card.no-photo{border-top:3px solid var(--gold)}
+
+  /* ---------- También disponibles ---------- */
+  .also{
+    margin-top:26px;background:var(--white);border:1px solid rgba(201,162,39,.45);
+    border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);
+    display:grid;grid-template-columns:1fr;
+  }
+  .also .body{padding:clamp(28px,5vw,46px);display:flex;flex-direction:column;justify-content:center}
+  .also h3{font-family:'Playfair Display',serif;font-weight:600;color:var(--navy-deep);font-size:1.5rem;margin-bottom:12px}
+  .also p{color:var(--muted)}
+  .also .photo{overflow:hidden;max-height:400px}
+  .also .photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform 1.1s var(--ease)}
+  .also:hover .photo img{transform:scale(1.05)}
+  @media(min-width:880px){
+    .also{grid-template-columns:1.12fr 1fr}
+    .also .photo{max-height:none}
+  }
+
+  /* ---------- Compromiso (manifiesto) ---------- */
+  .commit-sec{margin-top:clamp(64px,11vw,110px);background:linear-gradient(160deg,var(--navy) 0%,var(--navy-deep) 55%,var(--navy-ink) 100%);color:#fff;position:relative;overflow:hidden}
+  .commit-sec::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(640px 340px at 85% -60px,rgba(201,162,39,.20),transparent 65%);
+    pointer-events:none;
+  }
+  .commit-in{position:relative;padding:clamp(64px,10vw,104px) 0}
+  .commit-in .sec-num{color:var(--gold-soft)}
+  .commit-in .sec-kicker{color:rgba(255,255,255,.6)}
+  .commit-in h2{color:#fff}
+  .commit-in .rule{background:linear-gradient(90deg,var(--gold) 0 72px,rgba(201,162,39,.28) 72px 100%);height:1px;margin-top:26px}
+  .manifesto{
+    font-family:'Playfair Display',serif;font-weight:500;
+    font-size:clamp(1.35rem,3.9vw,2rem);line-height:1.5;color:rgba(255,255,255,.94);
+    max-width:34ch;margin-top:clamp(30px,5vw,44px);
+  }
+  .manifesto strong{color:var(--gold-soft);font-weight:600}
+  .commit-sub{margin-top:26px;max-width:620px;color:rgba(255,255,255,.78);font-size:1.02rem}
+  .commit-sub strong{color:#fff}
+
+  /* ---------- CTA final ---------- */
+  .cta{padding:clamp(70px,11vw,110px) 0;text-align:center}
+  .cta .mini-kicker{
+    font-size:.72rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:16px;
+  }
+  .cta h2{
+    font-family:'Playfair Display',serif;font-weight:600;color:var(--navy-deep);
+    font-size:clamp(1.9rem,5.6vw,3rem);line-height:1.15;margin-bottom:18px;
+  }
+  .cta p{color:var(--muted);max-width:520px;margin:0 auto 34px;font-size:1.05rem}
+  .cta .phone{margin-top:20px;color:var(--muted);font-size:1rem}
+  .cta .phone strong{color:var(--navy-deep);letter-spacing:.4px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy-ink);color:#B9C7D6;text-align:center;padding:38px 18px 96px;font-size:.92rem}
+  footer .f-brand{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;margin-bottom:6px}
+  footer .f-brand span{color:var(--gold-soft)}
+  footer .f-rule{width:52px;height:1px;background:var(--gold);margin:14px auto;opacity:.8}
+
+  /* ---------- Floating WhatsApp ---------- */
+  .wa-float{
+    position:fixed;right:18px;bottom:18px;z-index:70;
+    width:60px;height:60px;border-radius:50%;
+    background:var(--wa);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 14px 32px rgba(37,211,102,.45);
+    transition:transform .3s var(--ease),background .3s var(--ease);
+  }
+  .wa-float:hover{background:var(--wa-dark);transform:translateY(-3px) scale(1.04)}
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .hero-media img{animation:none}
+    .scroll-hint::after{animation:none}
+    .rv{opacity:1;transform:none;transition:none}
+    .card,.card .photo img,.featured .photo img,.also .photo img,.btn-wa,.wa-float{transition:none}
+    .card:hover{transform:none}
+    .card:hover .photo img,.featured:hover .photo img,.also:hover .photo img{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap header-in">
+    <a class="brand" href="https://www.aquanest-pro.com/">AquaNest <span>Pro</span></a>
+    <a class="back" href="https://www.aquanest-pro.com/">← Volver al inicio</a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="images/renew-city-6-etapas.jpg" alt="Sistema Renew City de 6 etapas instalado por AquaNest Pro: tanque cromado Renew Water con cabezal digital y tanque de salmuera, junto al calentador de una casa" fetchpriority="high">
+  </div>
+  <div class="wrap hero-in">
+    <div class="kicker">AquaNest Pro · Lehigh Valley</div>
+    <h1>Instalamos equipos <em>Renew Water</em></h1>
+    <p>En AquaNest Pro trabajamos con los sistemas de purificación <strong>Renew Water</strong> para toda la casa. Hacemos el análisis de tu agua <strong>gratis y sin compromiso</strong>, y según el resultado te recomendamos el equipo correcto para tu hogar — ni más, ni menos.</p>
+    <div class="gold-rule"></div>
+    <a class="btn-wa" href="https://wa.me/14849296690" target="_blank" rel="noopener">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      Pide tu análisis de agua GRATIS
+    </a>
+    <p class="phone-note">Por WhatsApp: <strong>(484) 929-6690</strong></p>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</section>
+
+<main>
+
+  <!-- ============ 01 · TODA LA CASA ============ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-top">
+          <span class="sec-num">01</span>
+          <span class="sec-kicker">Para toda la casa</span>
+        </div>
+        <h2>Agua tratada en cada grifo de tu hogar</h2>
+        <div class="rule"></div>
+      </div>
+
+      <article class="featured rv">
+        <div class="photo">
+          <img src="images/renew-city-6-etapas.jpg" alt="Sistema Renew City de 6 etapas instalado por AquaNest Pro: tanque cromado Renew Water con cabezal digital y tanque de salmuera, junto al calentador de una casa" loading="lazy">
+        </div>
+        <div class="body">
+          <span class="badge">El que más instalamos</span>
+          <h3>Renew City — 6 Etapas</h3>
+          <p>Nuestro sistema principal para agua de ciudad. Seis etapas de tratamiento en el punto de entrada de tu casa. Agua tratada en cada grifo: reduce cloro y sedimentos, mejora el sabor y el olor, y protege tus tuberías y electrodomésticos.</p>
+          <p class="stages-cap">Las seis etapas</p>
+          <ul class="stages">
+            <li><span class="n">1</span> Grava</li>
+            <li><span class="n">2</span> Garnet</li>
+            <li><span class="n">3</span> Resina que suaviza el agua</li>
+            <li><span class="n">4</span> Resina acondicionadora</li>
+            <li><span class="n">5</span> Carbón activado</li>
+            <li><span class="n">6</span> KDF</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="card no-photo rv">
+          <div class="body">
+            <span class="tag">Toda la casa</span>
+            <h3>Renew 4 Pasos</h3>
+            <p>Sistema de 4 etapas para hogares que buscan agua altamente purificada — también recomendado para agua de pozo y zonas rurales. (Tanque 13x54.)</p>
+          </div>
+        </article>
+
+        <article class="card no-photo rv rv-d1">
+          <div class="body">
+            <span class="tag">Toda la casa</span>
+            <h3>Renew Duo — Doble Tanque</h3>
+            <p>La opción de alto rendimiento: dos tanques trabajando juntos, mayor capacidad de tratamiento y corrección del pH, sin perder la presión del agua en tu casa.</p>
+          </div>
+        </article>
+
+        <article class="card no-photo rv">
+          <div class="body">
+            <span class="tag">Toda la casa</span>
+            <h3>Sistemas para Agua de Pozo</h3>
+            <p>¿Tu casa tiene pozo? Tenemos sistemas de doble tanque y multietapa diseñados específicamente para agua de pozo — para hogares y propiedades rurales.</p>
+          </div>
+        </article>
+
+        <article class="card rv rv-d1">
+          <div class="photo">
+            <img src="images/renew-economica.jpg" alt="Equipo Renew Water negro de la línea económica instalado en el interior de una casa, junto a su tanque de salmuera" loading="lazy">
+          </div>
+          <div class="body">
+            <span class="tag">Línea económica</span>
+            <h3>También disponibles</h3>
+            <p>Renew 2 Pasos y 3 Pasos (agua de ciudad), 5 Pasos Eco (compacto para interiores), Renew Small y Renew Apto (apartamentos y familias pequeñas).</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 · AGUA DE BEBER ============ -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="sec-top">
+          <span class="sec-num">02</span>
+          <span class="sec-kicker">Agua de beber</span>
+        </div>
+        <h2>Agua de alta calidad, directo de su propio grifo</h2>
+        <div class="rule"></div>
+      </div>
+
+      <article class="featured rv">
+        <div class="photo">
+          <img src="images/renew-osmosis.jpg" alt="Sistema de ósmosis inversa Renew Water instalado bajo el fregadero de una cocina, con su tanque de almacenamiento blanco" loading="lazy">
+        </div>
+        <div class="body">
+          <span class="badge">Bajo el fregadero</span>
+          <h3>Ósmosis Inversa — 5, 6 y 7 Etapas</h3>
+          <p>Para el agua de beber, bajo el fregadero de tu cocina: filtración profunda con membrana, con opción de remineralización (6 etapas) o lámpara UV (7 etapas). Agua de alta calidad directo de su propio grifo.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 03 · COMPROMISO ============ -->
+  <section class="commit-sec">
+    <div class="wrap commit-in">
+      <div class="sec-head rv" style="margin-bottom:0">
+        <div class="sec-top">
+          <span class="sec-num">03</span>
+          <span class="sec-kicker">Nuestro compromiso</span>
+        </div>
+        <h2>El respaldo de un equipo local</h2>
+        <div class="rule"></div>
+      </div>
+      <p class="manifesto rv">Los equipos Renew Water cuentan con el respaldo y la garantía del proveedor. Y de nuestra parte tienes algo más: <strong>cuando nos llamas, estamos ahí.</strong></p>
+      <p class="commit-sub rv rv-d1">Somos <strong>Yndira y Yunior</strong>, un equipo local del Lehigh Valley — el análisis, la recomendación y el seguimiento los hacemos nosotros, en tu casa y en español.</p>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="rv">
+        <div class="mini-kicker">Análisis gratis · Sin compromiso</div>
+        <h2>Pide tu análisis de agua GRATIS</h2>
+        <p>Escríbenos por WhatsApp y agendamos tu análisis de agua gratis y sin compromiso, en tu casa y en español.</p>
+        <a class="btn-wa" href="https://wa.me/14849296690" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+        <p class="phone">📲 Por WhatsApp: <strong>(484) 929-6690</strong></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="f-brand">AquaNest <span>Pro</span></div>
+  <div class="f-rule"></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin:16px 0 6px">
+    <a href="https://www.instagram.com/aquanestpro" target="_blank" rel="noopener" aria-label="Instagram de AquaNest Pro" style="width:42px;height:42px;border:1px solid rgba(201,162,39,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#D8B84A;text-decoration:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.tiktok.com/@aquanestpro" target="_blank" rel="noopener" aria-label="TikTok de AquaNest Pro" style="width:42px;height:42px;border:1px solid rgba(201,162,39,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#D8B84A;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.5-2.4 5.8-5.6 5.8A5.4 5.4 0 0 1 5.5 15c0-3 2.3-5.4 5.5-5.4.3 0 .7 0 1 .1v3.1c-.3-.1-.6-.2-1-.2-1.3 0-2.3 1-2.3 2.3 0 1.4 1 2.4 2.3 2.4 1.5 0 2.6-1.1 2.6-2.9V3h3z"/></svg></a>
+  </div>
+  <div><strong style="color:#fff">AquaNest Pro</strong> · Lehigh Valley, PA</div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/14849296690" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al (484) 929-6690">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+(function(){
+  var header=document.getElementById('siteHeader');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY>40); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+  items.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
