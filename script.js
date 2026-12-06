@@ -1180,41 +1180,40 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* ══════════════════════════════════════════
-   AquaNest Pro — Enlaces del menú: Equipos + Informa
-   Las páginas /equipos e /informa existen, pero el menú
-   principal no las enlazaba. Este bloque las añade.
+   AquaNest Pro — Enlaces del menú: Equipos + Informa (v2)
+   La portada actual arma su menú con botones dentro de un
+   <nav>; este bloque añade los enlaces a /equipos e /informa
+   en cada menú que contenga esos botones (arriba y pie).
    ══════════════════════════════════════════ */
 (function () {
-    function addNavLinks() {
-        var menu = document.getElementById('nav-menu') || document.querySelector('.nav-menu');
-        if (!menu) return false;
-        if (menu.querySelector('a[href="/equipos"]')) return true;
-        var sample = menu.querySelector('a');
+    function navsWithMenuButtons() {
+        var found = [];
+        document.querySelectorAll('nav').forEach(function (nav) {
+            if (nav.querySelectorAll('button').length >= 3) found.push(nav);
+        });
+        return found;
+    }
+    function addLinks(nav) {
+        if (nav.querySelector('a[href="/equipos"]')) return;
+        var sample = nav.querySelector('button');
         var cls = sample ? sample.className : '';
-        var pages = [
-            ['/equipos', 'Equipos'],
-            ['/informa', 'Informa']
-        ];
-        pages.forEach(function (p) {
+        [['/equipos', 'Equipos'], ['/informa', 'Informa']].forEach(function (p) {
             var a = document.createElement('a');
             a.href = p[0];
             a.textContent = p[1];
             if (cls) a.className = cls;
-            a.addEventListener('click', function () { menu.classList.remove('open'); });
-            if (sample && sample.parentElement && sample.parentElement.tagName === 'LI' && sample.parentElement.parentElement === menu) {
-                var li = document.createElement('li');
-                if (sample.parentElement.className) li.className = sample.parentElement.className;
-                li.appendChild(a);
-                menu.appendChild(li);
-            } else {
-                menu.appendChild(a);
-            }
+            a.style.textDecoration = 'none';
+            nav.appendChild(a);
         });
-        return true;
+    }
+    function run() {
+        var navs = navsWithMenuButtons();
+        navs.forEach(addLinks);
+        return navs.length > 0;
     }
     var tries = 0;
     var timer = setInterval(function () {
         tries++;
-        if (addNavLinks() || tries > 40) clearInterval(timer);
+        if ((run() && tries > 6) || tries > 60) clearInterval(timer);
     }, 300);
 })();
