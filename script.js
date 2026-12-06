@@ -1180,10 +1180,10 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* ══════════════════════════════════════════
-   AquaNest Pro — Enlaces del menú: Equipos + Informa (v2)
+   AquaNest Pro — Enlaces del menú: Equipos + Informa (v3)
    La portada actual arma su menú con botones dentro de un
    <nav>; este bloque añade los enlaces a /equipos e /informa
-   en cada menú que contenga esos botones (arriba y pie).
+   copiando el estilo real de esos botones (color y letra).
    ══════════════════════════════════════════ */
 (function () {
     function navsWithMenuButtons() {
@@ -1197,12 +1197,24 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nav.querySelector('a[href="/equipos"]')) return;
         var sample = nav.querySelector('button');
         var cls = sample ? sample.className : '';
+        var cs = null;
+        if (sample && window.getComputedStyle) cs = window.getComputedStyle(sample);
         [['/equipos', 'Equipos'], ['/informa', 'Informa']].forEach(function (p) {
             var a = document.createElement('a');
             a.href = p[0];
             a.textContent = p[1];
             if (cls) a.className = cls;
             a.style.textDecoration = 'none';
+            if (cs) {
+                a.style.color = cs.color;
+                a.style.fontFamily = cs.fontFamily;
+                a.style.fontSize = cs.fontSize;
+                a.style.fontWeight = cs.fontWeight;
+                a.style.letterSpacing = cs.letterSpacing;
+                a.style.textTransform = cs.textTransform;
+            }
+            a.style.display = 'inline-flex';
+            a.style.alignItems = 'center';
             nav.appendChild(a);
         });
     }
