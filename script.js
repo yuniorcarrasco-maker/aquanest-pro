@@ -1178,3 +1178,43 @@ document.addEventListener('DOMContentLoaded', () => {
         initSysTabs();
     }
 })();
+
+/* ══════════════════════════════════════════
+   AquaNest Pro — Enlaces del menú: Equipos + Informa
+   Las páginas /equipos e /informa existen, pero el menú
+   principal no las enlazaba. Este bloque las añade.
+   ══════════════════════════════════════════ */
+(function () {
+    function addNavLinks() {
+        var menu = document.getElementById('nav-menu') || document.querySelector('.nav-menu');
+        if (!menu) return false;
+        if (menu.querySelector('a[href="/equipos"]')) return true;
+        var sample = menu.querySelector('a');
+        var cls = sample ? sample.className : '';
+        var pages = [
+            ['/equipos', 'Equipos'],
+            ['/informa', 'Informa']
+        ];
+        pages.forEach(function (p) {
+            var a = document.createElement('a');
+            a.href = p[0];
+            a.textContent = p[1];
+            if (cls) a.className = cls;
+            a.addEventListener('click', function () { menu.classList.remove('open'); });
+            if (sample && sample.parentElement && sample.parentElement.tagName === 'LI' && sample.parentElement.parentElement === menu) {
+                var li = document.createElement('li');
+                if (sample.parentElement.className) li.className = sample.parentElement.className;
+                li.appendChild(a);
+                menu.appendChild(li);
+            } else {
+                menu.appendChild(a);
+            }
+        });
+        return true;
+    }
+    var tries = 0;
+    var timer = setInterval(function () {
+        tries++;
+        if (addNavLinks() || tries > 40) clearInterval(timer);
+    }, 300);
+})();
