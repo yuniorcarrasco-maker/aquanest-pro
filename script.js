@@ -1180,7 +1180,7 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 /* ══════════════════════════════════════════
-   AquaNest Pro — Enlaces del menú: Equipos + Informa (v3)
+   AquaNest Pro — Enlaces del menú: Equipos + Informa (v4)
    La portada actual arma su menú con botones dentro de un
    <nav>; este bloque añade los enlaces a /equipos e /informa
    copiando el estilo real de esos botones (color y letra).
@@ -1227,5 +1227,41 @@ document.addEventListener('DOMContentLoaded', () => {
     var timer = setInterval(function () {
         tries++;
         if ((run() && tries > 6) || tries > 60) clearInterval(timer);
+    }, 300);
+})();
+
+/* ══════════════════════════════════════════
+   AquaNest Pro — Pie de la portada (v4):
+   quita el número viejo (484) 369-0418 de "Contacto"
+   y añade el icono de YouTube junto a las demás redes.
+   ══════════════════════════════════════════ */
+(function () {
+    var YT_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.27 3.6z"/></svg>';
+    function fixFooter() {
+        var done = false;
+        // 1) Esconder la línea del número viejo
+        document.querySelectorAll('footer *').forEach(function (el) {
+            if (el.children.length === 0 && el.textContent.trim() === '(484) 369-0418') {
+                el.style.display = 'none';
+                done = true;
+            }
+        });
+        // 2) Añadir YouTube a las redes del pie
+        var tik = document.querySelector('footer a[href*="tiktok.com"]');
+        if (tik && tik.parentElement && !document.querySelector('footer a[href*="youtube.com"]')) {
+            var a = tik.cloneNode(true);
+            a.href = 'https://www.youtube.com/@AquaNestPro';
+            a.setAttribute('aria-label', 'YouTube de AquaNest Pro');
+            a.innerHTML = YT_SVG;
+            tik.parentElement.appendChild(a);
+            done = true;
+        }
+        return done;
+    }
+    var tries = 0;
+    var timer = setInterval(function () {
+        tries++;
+        var ok = fixFooter();
+        if ((ok && tries > 6) || tries > 60) clearInterval(timer);
     }, 300);
 })();
